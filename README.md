@@ -24,7 +24,7 @@ Every completed study of the mission, in plain language with full numbers and ho
 
 ## Archive file
 
-results-code-and-small-data.zip holds the code, numeric results, provenance files, and the smaller datasets behind those reports: the benchmark and feature pipeline with their tests, the personal variant panel definition and pipeline (validated on a public reference genome; no results about Brody exist yet and none are in this archive), the harvest provenance, the PMC supplements, the Debernardi urinary biomarker dataset as posted publicly, the Czech national deposit files, and every wave's result tables under the size cap described below.
+results-code-and-small-data.zip holds the code, numeric results, provenance files, and the smaller datasets behind those reports: the benchmark and feature pipeline with their tests, the personal variant panel definition and pipeline (validated on a public reference genome; no results about Brody exist yet and none are in this archive), the harvest provenance, the PMC supplements, the Debernardi urinary biomarker dataset as posted publicly, the Czech national deposit files, and every wave's result tables under the size cap described below. It is not in this repository; it lives in the AI POWERED HUMAN HEALTH Pancreas folder in Google Drive and is available on request.
 
 ## What is not in this Drive folder, and why
 

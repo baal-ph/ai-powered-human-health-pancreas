@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free ENDPAC calculator, BAAL STUDIOS Pancreas Mission</title>
+<meta name="description" content="Free ENDPAC score calculator. No paywall, no signup, no tracking. Works offline once loaded.">
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 20px; line-height: 1.55; margin: 0; padding: 1rem; max-width: 44rem; margin-left: auto; margin-right: auto; }
+  h1 { font-size: 1.9rem; line-height: 1.25; }
+  h2 { font-size: 1.35rem; margin-top: 2rem; }
+  label { display: block; font-weight: 600; margin-top: 1.2rem; }
+  .hint { font-weight: 400; font-size: 0.95rem; opacity: 0.85; }
+  input, select { font-size: 1.25rem; padding: 0.6rem; width: 100%; margin-top: 0.3rem; border: 2px solid currentColor; border-radius: 0.4rem; background: transparent; color: inherit; }
+  button { font-size: 1.35rem; font-weight: 700; padding: 0.9rem 1.4rem; margin-top: 1.6rem; width: 100%; border-radius: 0.5rem; border: 3px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+  .result { border: 3px solid currentColor; border-radius: 0.6rem; padding: 1rem 1.2rem; margin-top: 1.6rem; display: none; }
+  .result .score { font-size: 2.6rem; font-weight: 800; line-height: 1.1; }
+  .warn { border-left: 6px solid currentColor; padding: 0.4rem 0 0.4rem 1rem; margin: 1.2rem 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1rem; }
+  th, td { border: 1px solid currentColor; padding: 0.45rem 0.6rem; text-align: left; }
+  footer { margin-top: 2.5rem; font-size: 0.95rem; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<h1>Free ENDPAC calculator</h1>
+<p><strong>BAAL STUDIOS (Pancreas Mission).</strong> Free knowledge for humanity. No paywall, no signup, no tracking, nothing you type leaves your device. This page works offline once loaded. Licensed CC BY 4.0: copy it, translate it, build on it, keep it free.</p>
+
+<p>ENDPAC is a score published by Sharma and coauthors in 2018. It reads one early warning sign: in some people, pancreatic cancer causes new diabetes one to three years before the cancer is found. The score uses three things already in a medical record. Age when the diabetes started. How much weight changed in the year around onset. How much blood glucose rose. Losing weight while glucose climbs is the worrying pattern.</p>
+
+<div class="warn">
+<p><strong>This is not a diagnosis.</strong> A high score means talk to a doctor about pancreatic imaging. A low score does not rule out cancer. Nothing on this page is medical advice for any person, and no cure is claimed.</p>
+</div>
+
+<h2>Your numbers</h2>
+
+<label for="age">Age in years when the diabetes started
+<span class="hint">ENDPAC was built for people aged 50 or older with new onset diabetes.</span></label>
+<input id="age" type="number" inputmode="decimal" min="0" max="120" step="1" placeholder="For example 72">
+
+<label for="mode">How were blood glucose values measured?</label>
+<select id="mode">
+  <option value="mgdl">Fasting glucose, mg per dL</option>
+  <option value="mmoll">Fasting glucose, mmol per L</option>
+  <option value="hba1cPercent">HbA1c, percent</option>
+  <option value="hba1cMmol">HbA1c, mmol per mol</option>
+</select>
+<p class="hint" id="modeHint"></p>
+
+<label for="prior" id="priorLabel">Blood glucose about one year before the diabetes started</label>
+<input id="prior" type="number" inputmode="decimal" step="any" placeholder="For example 95">
+
+<label for="onset" id="onsetLabel">Blood glucose when the diabetes was first found</label>
+<input id="onset" type="number" inputmode="decimal" step="any" placeholder="For example 180">
+
+<label for="weightUnit">Weight units</label>
+<select id="weightUnit">
+  <option value="kg">Kilograms</option>
+  <option value="lb">Pounds</option>
+</select>
+
+<label for="weightPrior" id="weightPriorLabel">Weight about one year before the diabetes started, in kilograms</label>
+<input id="weightPrior" type="number" inputmode="decimal" step="any" placeholder="For example 84">
+
+<label for="weightOnset" id="weightOnsetLabel">Weight when the diabetes was first found, in kilograms</label>
+<input id="weightOnset" type="number" inputmode="decimal" step="any" placeholder="For example 77">
+
+<button type="button" id="calc">Calculate the score</button>
+
+<div class="result" id="result" role="status" aria-live="polite"></div>
+
+<h2>Read this before trusting any score</h2>
+<p><strong>Honest accuracy.</strong> In outside populations the score was not built on, ENDPAC separates cancer linked diabetes from ordinary diabetes with an accuracy measure called area under the curve of 0.72 to 0.75, where 0.5 is guessing and 1.0 is perfect. A higher figure of 0.87 is sometimes quoted. It comes from the original small study the score was built in, resting on 16 cancers, and it is never the honest bar.</p>
+<p><strong>The one in eight ceiling.</strong> Most pancreatic cancers never pass through new diabetes at all. In a complete national count from Czechia in 2022, covering all 2,547 pancreatic cancers diagnosed that year, only about one in eight had new diabetes in the three years before diagnosis. About 875 of every 1,000 pancreatic cancers sit outside this route entirely, and no version of this score can reach them.</p>
+<p><strong>What the bands meant in studies.</strong> A score of 3 or higher is the high band. In the original study about 3.6 percent of that band had pancreatic cancer within three years. In a later large outside validation it was about 2.0 percent, against 0.7 percent overall in new onset diabetes. Most people in the high band do not have cancer. That is exactly why a high score means a conversation about imaging, not a verdict.</p>
+<p><strong>One honest gap.</strong> The published score gives no category for a blood glucose one year before onset that is already at or above 126 mg per dL, the diabetes threshold, because that person does not fit the new onset picture the score was built on. This calculator declines to score that case and says so plainly. It never invents a value.</p>
+
+<h2>How the score is built</h2>
+<table>
+<tr><th>Part</th><th>Values</th><th>Points</th></tr>
+<tr><td>Blood glucose one year before onset</td><td>Below 100 mg per dL</td><td>Category 1</td></tr>
+<tr><td></td><td>100 to 109 mg per dL</td><td>Category 2</td></tr>
+<tr><td></td><td>110 to 125 mg per dL</td><td>Category 3</td></tr>
+<tr><td>Blood glucose at onset</td><td>126 to 160 mg per dL</td><td>Category 4</td></tr>
+<tr><td></td><td>Above 160 mg per dL</td><td>Category 5</td></tr>
+<tr><td>Glucose part</td><td>Onset category minus prior category</td><td>Plus 1 to plus 4</td></tr>
+<tr><td>Weight change over the year</td><td>Loss of 6 kg or more</td><td>Plus 6</td></tr>
+<tr><td></td><td>Loss of 4 to under 6 kg</td><td>Plus 4</td></tr>
+<tr><td></td><td>Loss of 2 to under 4 kg</td><td>Plus 2</td></tr>
+<tr><td></td><td>Between loss of 2 kg and gain of 2 kg</td><td>0</td></tr>
+<tr><td></td><td>Gain of 2 to under 4 kg</td><td>Minus 2</td></tr>
+<tr><td></td><td>Gain of 4 to under 6 kg</td><td>Minus 4</td></tr>
+<tr><td></td><td>Gain of 6 kg or more</td><td>Minus 6</td></tr>
+<tr><td>Age at onset</td><td>59 or younger</td><td>Minus 1</td></tr>
+<tr><td></td><td>60 to 69</td><td>0</td></tr>
+<tr><td></td><td>70 or older</td><td>Plus 1</td></tr>
+</table>
+<p>Unit handling, stated plainly. Fasting glucose in mmol per L is converted with the standard conversion, mg per dL equals mmol per L times 18.016. HbA1c in percent is converted to estimated average glucose with the formula printed in the original study supplement, estimated average glucose in mg per dL equals 28.7 times HbA1c percent minus 46.7. HbA1c in mmol per mol is first converted to percent with the standard conversion, percent equals 0.09148 times mmol per mol plus 2.152, then the same supplement formula applies. Weight in pounds is converted with the standard conversion, kilograms equals pounds times 0.45359237. Every conversion used is shown with your result.</p>
+
+<footer>
+<p>Complete paper, free in the open record: <a href="https://zenodo.org/records/25516379">zenodo.org/records/25516379</a>, DOI 10.5281/zenodo.25516379. The analyses behind this page were carried out with extensive AI assistance under human direction, stated plainly in the paper, and every null is carried beside every positive result. No cure is claimed and no validated improvement in early detection is claimed. Allegiance to humanity. Results and life saving measures as free as possible.</p>
+</footer>
+
+<script>
+"use strict";
+// Verified ENDPAC definitions, Sharma and coauthors 2018, checked element
+// by element against the published supplement in the Pancreas Mission record.
+function glucoseCategoryPrior(g) {
+  if (!(g > 0)) { throw new Error("prior glucose must be positive"); }
+  if (g >= 126) { throw new Error("unscored"); }
+  if (g < 100) { return 1; }
+  if (g <= 109) { return 2; }
+  return 3;
+}
+function glucoseCategoryOnset(g) {
+  if (g < 126) { throw new Error("onset below threshold"); }
+  if (g <= 160) { return 4; }
+  return 5;
+}
+function weightChangeScore(dw) {
+  if (dw <= -6.0) { return 6; }
+  if (dw <= -4.0) { return 4; }
+  if (dw <= -2.0) { return 2; }
+  if (dw < 2.0) { return 0; }
+  if (dw < 4.0) { return -2; }
+  if (dw < 6.0) { return -4; }
+  return -6;
+}
+function ageScore(age) {
+  if (age < 0 || age > 120) { throw new Error("age not plausible"); }
+  if (age <= 59) { return -1; }
+  if (age <= 69) { return 0; }
+  return 1;
+}
+function endpac(age, weightChangeKg, priorMgDl, onsetMgDl) {
+  var a = glucoseCategoryOnset(onsetMgDl) - glucoseCategoryPrior(priorMgDl);
+  var b = weightChangeScore(weightChangeKg);
+  var c = ageScore(age);
+  var total = a + b + c;
+  var band = total >= 3 ? "high" : (total < 0 ? "low" : "intermediate");
+  return { score: total, band: band, a: a, b: b, c: c };
+}
+function toMgDl(value, mode) {
+  if (mode === "mgdl") { return { mgDl: value, note: value + " mg per dL as entered" }; }
+  if (mode === "mmoll") { var g = value * 18.016; return { mgDl: g, note: value + " mmol per L times 18.016 equals " + g.toFixed(1) + " mg per dL, standard conversion" }; }
+  if (mode === "hba1cPercent") { var e = 28.7 * value - 46.7; return { mgDl: e, note: "HbA1c " + value + " percent, estimated average glucose 28.7 times " + value + " minus 46.7 equals " + e.toFixed(1) + " mg per dL, formula from the original supplement" }; }
+  var pct = 0.09148 * value + 2.152;
+  var e2 = 28.7 * pct - 46.7;
+  return { mgDl: e2, note: "HbA1c " + value + " mmol per mol equals " + pct.toFixed(2) + " percent by the standard conversion, estimated average glucose " + e2.toFixed(1) + " mg per dL by the supplement formula" };
+}
+
+var modeHints = {
+  mgdl: "Enter fasting glucose values in mg per dL, the units of the original score.",
+  mmoll: "Enter fasting glucose values in mmol per L. The standard conversion to mg per dL is shown with your result.",
+  hba1cPercent: "Enter HbA1c values in percent. They are converted to estimated average glucose with the formula printed in the original supplement, shown with your result.",
+  hba1cMmol: "Enter HbA1c values in mmol per mol. The standard conversion to percent, then the supplement formula, is shown with your result."
+};
+function refreshLabels() {
+  var mode = document.getElementById("mode").value;
+  document.getElementById("modeHint").textContent = modeHints[mode];
+  var unit = document.getElementById("weightUnit").value === "kg" ? "kilograms" : "pounds";
+  document.getElementById("weightPriorLabel").textContent = "Weight about one year before the diabetes started, in " + unit;
+  document.getElementById("weightOnsetLabel").textContent = "Weight when the diabetes was first found, in " + unit;
+}
+document.getElementById("mode").addEventListener("change", refreshLabels);
+document.getElementById("weightUnit").addEventListener("change", refreshLabels);
+refreshLabels();
+
+function show(html) {
+  var box = document.getElementById("result");
+  box.innerHTML = html;
+  box.style.display = "block";
+  box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+document.getElementById("calc").addEventListener("click", function () {
+  var age = parseFloat(document.getElementById("age").value);
+  var mode = document.getElementById("mode").value;
+  var priorRaw = parseFloat(document.getElementById("prior").value);
+  var onsetRaw = parseFloat(document.getElementById("onset").value);
+  var wUnit = document.getElementById("weightUnit").value;
+  var wPriorRaw = parseFloat(document.getElementById("weightPrior").value);
+  var wOnsetRaw = parseFloat(document.getElementById("weightOnset").value);
+  if ([age, priorRaw, onsetRaw, wPriorRaw, wOnsetRaw].some(function (v) { return !isFinite(v); })) {
+    show("<p><strong>Some numbers are missing.</strong> Fill in age, both glucose values, and both weights, then calculate again.</p>");
+    return;
+  }
+  var prior = toMgDl(priorRaw, mode);
+  var onset = toMgDl(onsetRaw, mode);
+  var factor = wUnit === "kg" ? 1 : 0.45359237;
+  var weightChangeKg = (wOnsetRaw - wPriorRaw) * factor;
+  var weightNote = wUnit === "kg"
+    ? "Weight change " + weightChangeKg.toFixed(1) + " kg as entered."
+    : "Weight change " + (wOnsetRaw - wPriorRaw).toFixed(1) + " pounds times 0.45359237 equals " + weightChangeKg.toFixed(1) + " kg, standard conversion.";
+  var conversions = "<p class=\"hint\">Conversions used. Prior glucose: " + prior.note + ". Onset glucose: " + onset.note + ". " + weightNote + "</p>";
+
+  if (prior.mgDl >= 126) {
+    show("<p><strong>This calculator declines to score this case.</strong></p>" +
+      "<p>The blood glucose one year before onset is already at or above 126 mg per dL, the diabetes threshold. The published ENDPAC score gives no category for that case, because that person does not fit the new onset picture the score was built on. Inventing a value would be dishonest, so no score is shown. Talk to a doctor about what the numbers mean in full context.</p>" + conversions);
+    return;
+  }
+  if (onset.mgDl < 126) {
+    show("<p><strong>No score shown.</strong></p>" +
+      "<p>The onset value is below 126 mg per dL, the diabetes threshold that defines new onset in ENDPAC. Check the values and units, or talk to a doctor about what the numbers mean in full context.</p>" + conversions);
+    return;
+  }
+  var r;
+  try {
+    r = endpac(age, weightChangeKg, prior.mgDl, onset.mgDl);
+  } catch (err) {
+    show("<p><strong>No score shown.</strong> One of the values is outside the range the score can read. Check the numbers and units, then try again.</p>" + conversions);
+    return;
+  }
+  var bandText, advice;
+  if (r.band === "high") {
+    bandText = "High band, score 3 or higher.";
+    advice = "Talk to a doctor about pancreatic imaging. In studies, about 2.0 to 3.6 percent of people in this band had pancreatic cancer within three years, so most people here do not have cancer, and this score alone cannot say who does.";
+  } else if (r.band === "intermediate") {
+    bandText = "Intermediate band, score 0 to 2.";
+    advice = "This band carried lower risk in studies, and it does not rule out cancer. Ordinary diabetes care continues, and any worrying symptoms deserve a doctor regardless of score.";
+  } else {
+    bandText = "Low band, score below 0.";
+    advice = "This band carried the lowest risk in studies, and it does not rule out cancer. About 875 of every 1,000 pancreatic cancers sit outside the new diabetes route entirely. Any worrying symptoms deserve a doctor regardless of score.";
+  }
+  var ageNote = age < 50 ? "<p>Note: ENDPAC was built for people aged 50 or older at diabetes onset, so this score sits outside the group it was measured in.</p>" : "";
+  show("<div class=\"score\">" + r.score + "</div>" +
+    "<p><strong>" + bandText + "</strong> " + advice + "</p>" +
+    "<p>Parts: glucose change " + r.a + " points, weight change " + r.b + " points, age " + r.c + " points.</p>" +
+    ageNote + conversions +
+    "<p class=\"hint\">This is not a diagnosis. Outside validation accuracy 0.72 to 0.75, never the internal 0.87. Complete paper: zenodo.org/records/25516379, DOI 10.5281/zenodo.25516379.</p>");
+});
+</script>
+</body>
+</html>

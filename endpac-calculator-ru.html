@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бесплатный калькулятор ENDPAC, BAAL STUDIOS, Миссия «Поджелудочная железа»</title>
+<meta name="description" content="Бесплатный калькулятор балла ENDPAC. Без оплаты, регистрации и отслеживания. После загрузки работает офлайн.">
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 20px; line-height: 1.55; margin: 0; padding: 1rem; max-width: 44rem; margin-left: auto; margin-right: auto; }
+  h1 { font-size: 1.9rem; line-height: 1.25; }
+  h2 { font-size: 1.35rem; margin-top: 2rem; }
+  label { display: block; font-weight: 600; margin-top: 1.2rem; }
+  .hint { font-weight: 400; font-size: 0.95rem; opacity: 0.85; }
+  input, select { font-size: 1.25rem; padding: 0.6rem; width: 100%; margin-top: 0.3rem; border: 2px solid currentColor; border-radius: 0.4rem; background: transparent; color: inherit; }
+  button { font-size: 1.35rem; font-weight: 700; padding: 0.9rem 1.4rem; margin-top: 1.6rem; width: 100%; border-radius: 0.5rem; border: 3px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+  .result { border: 3px solid currentColor; border-radius: 0.6rem; padding: 1rem 1.2rem; margin-top: 1.6rem; display: none; }
+  .result .score { font-size: 2.6rem; font-weight: 800; line-height: 1.1; }
+  .warn { border-left: 6px solid currentColor; padding: 0.4rem 0 0.4rem 1rem; margin: 1.2rem 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1rem; }
+  th, td { border: 1px solid currentColor; padding: 0.45rem 0.6rem; text-align: left; }
+  footer { margin-top: 2.5rem; font-size: 0.95rem; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<h1>Бесплатный калькулятор ENDPAC</h1>
+<p><strong>BAAL STUDIOS (Миссия «Поджелудочная железа»).</strong> Свободное знание для человечества. Без оплаты, регистрации и отслеживания; ничего из введённого не покидает ваше устройство. После загрузки страница работает офлайн. Лицензия CC BY 4.0: копируйте, переводите, развивайте и сохраняйте бесплатность.</p>
+
+<p>ENDPAC — балл, опубликованный Шармой и соавторами в 2018 году. Он оценивает один ранний предупреждающий признак: у некоторых людей рак поджелудочной железы вызывает новый диабет за один–три года до обнаружения рака. Используются три сведения из медицинской карты: возраст начала диабета, изменение веса за год около начала и рост глюкозы крови. Тревожная картина — потеря веса при растущей глюкозе.</p>
+
+<div class="warn">
+<p><strong>Это не диагноз.</strong> Высокий балл означает: обсудите с врачом визуализацию поджелудочной железы. Низкий балл не исключает рак. Ничто на этой странице не является медицинской рекомендацией конкретному человеку; излечение не заявляется.</p>
+</div>
+
+<h2>Ваши числа</h2>
+
+<label for="age">Возраст в годах при начале диабета
+<span class="hint">ENDPAC создан для людей 50 лет и старше с впервые возникшим диабетом.</span></label>
+<input id="age" type="number" inputmode="decimal" min="0" max="120" step="1" placeholder="Например, 72">
+
+<label for="mode">Как измерялась глюкоза крови?</label>
+<select id="mode">
+  <option value="mgdl">Глюкоза натощак, мг/дл</option>
+  <option value="mmoll">Глюкоза натощак, ммоль/л</option>
+  <option value="hba1cPercent">HbA1c, проценты</option>
+  <option value="hba1cMmol">HbA1c, ммоль/моль</option>
+</select>
+<p class="hint" id="modeHint"></p>
+
+<label for="prior" id="priorLabel">Глюкоза крови примерно за год до начала диабета</label>
+<input id="prior" type="number" inputmode="decimal" step="any" placeholder="Например, 95">
+
+<label for="onset" id="onsetLabel">Глюкоза крови при первом обнаружении диабета</label>
+<input id="onset" type="number" inputmode="decimal" step="any" placeholder="Например, 180">
+
+<label for="weightUnit">Единицы веса</label>
+<select id="weightUnit">
+  <option value="kg">Килограммы</option>
+  <option value="lb">Фунты</option>
+</select>
+
+<label for="weightPrior" id="weightPriorLabel">Вес примерно за год до начала диабета, в килограммах</label>
+<input id="weightPrior" type="number" inputmode="decimal" step="any" placeholder="Например, 84">
+
+<label for="weightOnset" id="weightOnsetLabel">Вес при первом обнаружении диабета, в килограммах</label>
+<input id="weightOnset" type="number" inputmode="decimal" step="any" placeholder="Например, 77">
+
+<button type="button" id="calc">Рассчитать балл</button>
+
+<div class="result" id="result" role="status" aria-live="polite"></div>
+
+<h2>Прочитайте это, прежде чем доверять любому баллу</h2>
+<p><strong>Честная точность.</strong> Во внешних популяциях, на которых балл не создавался, ENDPAC отделяет диабет, связанный с раком, от обычного диабета с площадью под кривой 0,72–0,75, где 0,5 — угадывание, а 1,0 — совершенство. Иногда цитируют 0,87. Это исходное небольшое исследование, на котором создан балл, всего 16 случаев рака; это никогда не является честной планкой.</p>
+<p><strong>Потолок «один из восьми».</strong> Большинство случаев рака поджелудочной железы вообще не проходят через новый диабет. В полном национальном подсчёте Чехии за 2022 год, все 2 547 диагностированных случаев, лишь примерно у одного из восьми был новый диабет за три года до диагноза. Около 875 из каждой 1 000 находятся полностью вне этого пути, и никакая версия балла их не достигнет.</p>
+<p><strong>Что диапазоны означали в исследованиях.</strong> Балл 3 и выше — высокий диапазон. В исходном исследовании около 3,6 процента этого диапазона имели рак поджелудочной железы в течение трёх лет. В поздней большой внешней проверке — около 2,0 процента против 0,7 процента в целом при новом диабете. У большинства людей в высоком диапазоне рака нет. Именно поэтому высокий балл означает разговор о визуализации, а не приговор.</p>
+<p><strong>Один честный пробел.</strong> Опубликованный балл не даёт категории для глюкозы за год до начала, уже равной 126 мг/дл или выше, порогу диабета, потому что такой человек не соответствует картине нового начала, для которой создан балл. Калькулятор отказывается оценивать этот случай и прямо говорит об этом. Он никогда не выдумывает значение.</p>
+
+<h2>Как строится балл</h2>
+<table>
+<tr><th>Часть</th><th>Значения</th><th>Баллы</th></tr>
+<tr><td>Глюкоза за год до начала</td><td>Ниже 100 мг/дл</td><td>Категория 1</td></tr>
+<tr><td></td><td>100–109 мг/дл</td><td>Категория 2</td></tr>
+<tr><td></td><td>110–125 мг/дл</td><td>Категория 3</td></tr>
+<tr><td>Глюкоза при начале</td><td>126–160 мг/дл</td><td>Категория 4</td></tr>
+<tr><td></td><td>Выше 160 мг/дл</td><td>Категория 5</td></tr>
+<tr><td>Глюкозная часть</td><td>Категория начала минус прежняя категория</td><td>От плюс 1 до плюс 4</td></tr>
+<tr><td>Изменение веса за год</td><td>Потеря 6 кг и более</td><td>Плюс 6</td></tr>
+<tr><td></td><td>Потеря от 4 до менее 6 кг</td><td>Плюс 4</td></tr>
+<tr><td></td><td>Потеря от 2 до менее 4 кг</td><td>Плюс 2</td></tr>
+<tr><td></td><td>Между потерей 2 кг и набором 2 кг</td><td>0</td></tr>
+<tr><td></td><td>Набор от 2 до менее 4 кг</td><td>Минус 2</td></tr>
+<tr><td></td><td>Набор от 4 до менее 6 кг</td><td>Минус 4</td></tr>
+<tr><td></td><td>Набор 6 кг и более</td><td>Минус 6</td></tr>
+<tr><td>Возраст при начале</td><td>59 или моложе</td><td>Минус 1</td></tr>
+<tr><td></td><td>60–69</td><td>0</td></tr>
+<tr><td></td><td>70 или старше</td><td>Плюс 1</td></tr>
+</table>
+<p>Единицы, прямо. Глюкоза натощак в ммоль/л переводится стандартным пересчётом: мг/дл равно ммоль/л умножить на 18,016. HbA1c в процентах переводится в оценочную среднюю глюкозу по формуле приложения исходного исследования: мг/дл равно 28,7 умножить на процент HbA1c минус 46,7. HbA1c в ммоль/моль сначала переводится в проценты стандартным пересчётом: процент равен 0,09148 умножить на ммоль/моль плюс 2,152, затем применяется та же формула приложения. Фунты переводятся стандартным пересчётом: килограммы равны фунтам умножить на 0,45359237. Каждый использованный пересчёт показывается с результатом.</p>
+
+<footer>
+<p>Полная статья, бесплатно в открытом реестре: <a href="https://zenodo.org/records/25526377">zenodo.org/records/25526377</a>, DOI 10.5281/zenodo.25526377. Анализы за этой страницей выполнены при обширной помощи ИИ под руководством человека, что прямо указано в статье; каждый нулевой результат приведён рядом с каждым положительным. Излечение не заявляется, подтверждённое улучшение раннего выявления не заявляется. Верность человечеству. Результаты и меры, спасающие жизнь, максимально бесплатны.</p>
+</footer>
+
+<script>
+"use strict";
+// Verified ENDPAC definitions, Sharma and coauthors 2018, checked element
+// by element against the published supplement in the Pancreas Mission record.
+function glucoseCategoryPrior(g) {
+  if (!(g > 0)) { throw new Error("prior glucose must be positive"); }
+  if (g >= 126) { throw new Error("unscored"); }
+  if (g < 100) { return 1; }
+  if (g <= 109) { return 2; }
+  return 3;
+}
+function glucoseCategoryOnset(g) {
+  if (g < 126) { throw new Error("onset below threshold"); }
+  if (g <= 160) { return 4; }
+  return 5;
+}
+function weightChangeScore(dw) {
+  if (dw <= -6.0) { return 6; }
+  if (dw <= -4.0) { return 4; }
+  if (dw <= -2.0) { return 2; }
+  if (dw < 2.0) { return 0; }
+  if (dw < 4.0) { return -2; }
+  if (dw < 6.0) { return -4; }
+  return -6;
+}
+function ageScore(age) {
+  if (age < 0 || age > 120) { throw new Error("age not plausible"); }
+  if (age <= 59) { return -1; }
+  if (age <= 69) { return 0; }
+  return 1;
+}
+function endpac(age, weightChangeKg, priorMgDl, onsetMgDl) {
+  var a = glucoseCategoryOnset(onsetMgDl) - glucoseCategoryPrior(priorMgDl);
+  var b = weightChangeScore(weightChangeKg);
+  var c = ageScore(age);
+  var total = a + b + c;
+  var band = total >= 3 ? "high" : (total < 0 ? "low" : "intermediate");
+  return { score: total, band: band, a: a, b: b, c: c };
+}
+function toMgDl(value, mode) {
+  if (mode === "mgdl") { return { mgDl: value, note: value + " мг/дл как введено" }; }
+  if (mode === "mmoll") { var g = value * 18.016; return { mgDl: g, note: value + " ммоль/л умножить на 18,016 равно " + g.toFixed(1) + " мг/дл, стандартный пересчёт" }; }
+  if (mode === "hba1cPercent") { var e = 28.7 * value - 46.7; return { mgDl: e, note: "HbA1c " + value + " процента, оценочная средняя глюкоза 28,7 умножить на " + value + " минус 46,7 равно " + e.toFixed(1) + " мг/дл, формула из исходного приложения" }; }
+  var pct = 0.09148 * value + 2.152;
+  var e2 = 28.7 * pct - 46.7;
+  return { mgDl: e2, note: "HbA1c " + value + " ммоль/моль равно " + pct.toFixed(2) + " процента по стандартному пересчёту, оценочная средняя глюкоза " + e2.toFixed(1) + " мг/дл по формуле приложения" };
+}
+
+var modeHints = {
+  mgdl: "Введите глюкозу натощак в мг/дл, единицах исходного балла.",
+  mmoll: "Введите глюкозу натощак в ммоль/л. Стандартный пересчёт в мг/дл будет показан с результатом.",
+  hba1cPercent: "Введите HbA1c в процентах. Пересчёт в оценочную среднюю глюкозу по формуле исходного приложения будет показан с результатом.",
+  hba1cMmol: "Введите HbA1c в ммоль/моль. Стандартный пересчёт в проценты, затем формула приложения, будут показаны с результатом."
+};
+function refreshLabels() {
+  var mode = document.getElementById("mode").value;
+  document.getElementById("modeHint").textContent = modeHints[mode];
+  var unit = document.getElementById("weightUnit").value === "kg" ? "килограммах" : "фунтах";
+  document.getElementById("weightPriorLabel").textContent = "Вес примерно за год до начала диабета, в " + unit;
+  document.getElementById("weightOnsetLabel").textContent = "Вес при первом обнаружении диабета, в " + unit;
+}
+document.getElementById("mode").addEventListener("change", refreshLabels);
+document.getElementById("weightUnit").addEventListener("change", refreshLabels);
+refreshLabels();
+
+function show(html) {
+  var box = document.getElementById("result");
+  box.innerHTML = html;
+  box.style.display = "block";
+  box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+document.getElementById("calc").addEventListener("click", function () {
+  var age = parseFloat(document.getElementById("age").value);
+  var mode = document.getElementById("mode").value;
+  var priorRaw = parseFloat(document.getElementById("prior").value);
+  var onsetRaw = parseFloat(document.getElementById("onset").value);
+  var wUnit = document.getElementById("weightUnit").value;
+  var wPriorRaw = parseFloat(document.getElementById("weightPrior").value);
+  var wOnsetRaw = parseFloat(document.getElementById("weightOnset").value);
+  if ([age, priorRaw, onsetRaw, wPriorRaw, wOnsetRaw].some(function (v) { return !isFinite(v); })) {
+    show("<p><strong>Некоторые числа отсутствуют.</strong> Заполните возраст, оба значения глюкозы и оба веса, затем рассчитайте снова.</p>");
+    return;
+  }
+  var prior = toMgDl(priorRaw, mode);
+  var onset = toMgDl(onsetRaw, mode);
+  var factor = wUnit === "kg" ? 1 : 0.45359237;
+  var weightChangeKg = (wOnsetRaw - wPriorRaw) * factor;
+  var weightNote = wUnit === "kg"
+    ? "Изменение веса " + weightChangeKg.toFixed(1) + " кг, как введено."
+    : "Изменение веса " + (wOnsetRaw - wPriorRaw).toFixed(1) + " фунтов умножить на 0,45359237 равно " + weightChangeKg.toFixed(1) + " кг, стандартный пересчёт.";
+  var conversions = "<p class=\"hint\">Использованные пересчёты. Прежняя глюкоза: " + prior.note + ". Глюкоза при начале: " + onset.note + ". " + weightNote + "</p>";
+
+  if (prior.mgDl >= 126) {
+    show("<p><strong>Этот калькулятор отказывается оценивать этот случай.</strong></p>" +
+      "<p>Глюкоза за год до начала уже равна 126 мг/дл или выше, порогу диабета. Опубликованный балл ENDPAC не даёт категории для этого случая, потому что человек не соответствует картине нового начала. Выдумывать значение было бы нечестно, поэтому балл не показан. Обсудите с врачом значение чисел в полном контексте.</p>" + conversions);
+    return;
+  }
+  if (onset.mgDl < 126) {
+    show("<p><strong>Балл не показан.</strong></p>" +
+      "<p>Значение при начале ниже 126 мг/дл, порога диабета, определяющего новое начало в ENDPAC. Проверьте значения и единицы или обсудите с врачом числа в полном контексте.</p>" + conversions);
+    return;
+  }
+  var r;
+  try {
+    r = endpac(age, weightChangeKg, prior.mgDl, onset.mgDl);
+  } catch (err) {
+    show("<p><strong>Балл не показан.</strong> Одно значение вне диапазона, который балл может прочитать. Проверьте числа и единицы и попробуйте снова.</p>" + conversions);
+    return;
+  }
+  var bandText, advice;
+  if (r.band === "high") {
+    bandText = "Высокий диапазон, балл 3 и выше.";
+    advice = "Обсудите с врачом визуализацию поджелудочной железы. В исследованиях около 2,0–3,6 процента людей этого диапазона имели рак поджелудочной железы в течение трёх лет; у большинства здесь рака нет, и один балл не может сказать, у кого он есть.";
+  } else if (r.band === "intermediate") {
+    bandText = "Средний диапазон, балл 0–2.";
+    advice = "В исследованиях этот диапазон нёс меньший риск и не исключает рак. Обычная помощь при диабете продолжается, а тревожные симптомы требуют врача независимо от балла.";
+  } else {
+    bandText = "Низкий диапазон, балл ниже 0.";
+    advice = "В исследованиях этот диапазон нёс наименьший риск и не исключает рак. Около 875 из каждой 1 000 случаев рака поджелудочной железы полностью вне пути нового диабета. Тревожные симптомы требуют врача независимо от балла.";
+  }
+  var ageNote = age < 50 ? "<p>Примечание: ENDPAC создан для людей 50 лет и старше при начале диабета, поэтому балл вне группы, в которой он измерялся.</p>" : "";
+  show("<div class=\"score\">" + r.score + "</div>" +
+    "<p><strong>" + bandText + "</strong> " + advice + "</p>" +
+    "<p>Части: изменение глюкозы " + r.a + " баллов, изменение веса " + r.b + " баллов, возраст " + r.c + " баллов.</p>" +
+    ageNote + conversions +
+    "<p class=\"hint\">Это не диагноз. Точность внешней проверки 0,72–0,75, никогда внутренняя 0,87. Полная статья: zenodo.org/records/25526377, DOI 10.5281/zenodo.25526377.</p>");
+});
+</script>
+</body>
+</html>

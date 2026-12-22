@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ماشین‌حساب رایگان ENDPAC، BAAL STUDIOS مأموریت پانکراس</title>
+<meta name="description" content="ماشین‌حساب رایگان امتیاز ENDPAC. بدون دیوار پرداخت، ثبت‌نام یا ردیابی. پس از بارگذاری آفلاین کار می‌کند.">
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 20px; line-height: 1.55; margin: 0; padding: 1rem; max-width: 44rem; margin-left: auto; margin-right: auto; }
+  h1 { font-size: 1.9rem; line-height: 1.25; }
+  h2 { font-size: 1.35rem; margin-top: 2rem; }
+  label { display: block; font-weight: 600; margin-top: 1.2rem; }
+  .hint { font-weight: 400; font-size: 0.95rem; opacity: 0.85; }
+  input, select { font-size: 1.25rem; padding: 0.6rem; width: 100%; margin-top: 0.3rem; border: 2px solid currentColor; border-radius: 0.4rem; background: transparent; color: inherit; }
+  button { font-size: 1.35rem; font-weight: 700; padding: 0.9rem 1.4rem; margin-top: 1.6rem; width: 100%; border-radius: 0.5rem; border: 3px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+  .result { border: 3px solid currentColor; border-radius: 0.6rem; padding: 1rem 1.2rem; margin-top: 1.6rem; display: none; }
+  .result .score { font-size: 2.6rem; font-weight: 800; line-height: 1.1; }
+  .warn { border-right: 6px solid currentColor; padding: 0.4rem 1rem 0.4rem 0; margin: 1.2rem 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1rem; }
+  th, td { border: 1px solid currentColor; padding: 0.45rem 0.6rem; text-align: right; }
+  footer { margin-top: 2.5rem; font-size: 0.95rem; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<h1>ماشین‌حساب رایگان ENDPAC</h1>
+<p><strong>BAAL STUDIOS (مأموریت پانکراس).</strong> دانش آزاد برای بشریت. بدون دیوار پرداخت، ثبت‌نام یا ردیابی؛ هیچ‌یک از نوشته‌های شما دستگاه را ترک نمی‌کند. این صفحه پس از بارگذاری آفلاین کار می‌کند. مجوز CC BY 4.0: کپی کنید، ترجمه کنید، توسعه دهید و رایگان نگه دارید.</p>
+
+<p>ENDPAC امتیازی است که Sharma و همکاران در 2018 منتشر کردند. یک نشانه هشدار زودهنگام را می‌خواند: در برخی افراد، سرطان پانکراس یک تا سه سال پیش از یافتن سرطان دیابت تازه ایجاد می‌کند. امتیاز از سه داده موجود در پرونده پزشکی استفاده می‌کند: سن آغاز دیابت، تغییر وزن در سال پیرامون آغاز، و میزان افزایش گلوکز خون. کاهش وزن هم‌زمان با افزایش گلوکز الگوی نگران‌کننده است.</p>
+
+<div class="warn">
+<p><strong>این تشخیص نیست.</strong> امتیاز بالا یعنی با پزشک درباره تصویربرداری پانکراس صحبت کنید. امتیاز پایین سرطان را رد نمی‌کند. هیچ بخش این صفحه توصیه پزشکی برای فردی خاص نیست و درمانی ادعا نمی‌شود.</p>
+</div>
+
+<h2>عددهای شما</h2>
+
+<label for="age">سن به سال هنگام آغاز دیابت
+<span class="hint">ENDPAC برای افراد 50 ساله و بالاتر با دیابت تازه‌آغاز ساخته شد.</span></label>
+<input id="age" type="number" inputmode="decimal" min="0" max="120" step="1" placeholder="برای نمونه 72">
+
+<label for="mode">گلوکز خون چگونه اندازه‌گیری شد؟</label>
+<select id="mode">
+  <option value="mgdl">گلوکز ناشتا، mg/dL</option>
+  <option value="mmoll">گلوکز ناشتا، mmol/L</option>
+  <option value="hba1cPercent">HbA1c، درصد</option>
+  <option value="hba1cMmol">HbA1c، mmol/mol</option>
+</select>
+<p class="hint" id="modeHint"></p>
+
+<label for="prior" id="priorLabel">گلوکز خون حدود یک سال پیش از آغاز دیابت</label>
+<input id="prior" type="number" inputmode="decimal" step="any" placeholder="برای نمونه 95">
+
+<label for="onset" id="onsetLabel">گلوکز خون هنگام نخستین یافتن دیابت</label>
+<input id="onset" type="number" inputmode="decimal" step="any" placeholder="برای نمونه 180">
+
+<label for="weightUnit">واحدهای وزن</label>
+<select id="weightUnit">
+  <option value="kg">کیلوگرم</option>
+  <option value="lb">پوند</option>
+</select>
+
+<label for="weightPrior" id="weightPriorLabel">وزن حدود یک سال پیش از آغاز دیابت، به کیلوگرم</label>
+<input id="weightPrior" type="number" inputmode="decimal" step="any" placeholder="برای نمونه 84">
+
+<label for="weightOnset" id="weightOnsetLabel">وزن هنگام نخستین یافتن دیابت، به کیلوگرم</label>
+<input id="weightOnset" type="number" inputmode="decimal" step="any" placeholder="برای نمونه 77">
+
+<button type="button" id="calc">محاسبه امتیاز</button>
+
+<div class="result" id="result" role="status" aria-live="polite"></div>
+
+<h2>پیش از اعتماد به هر امتیاز این را بخوانید</h2>
+<p><strong>دقت صادقانه.</strong> در جمعیت‌های بیرونی که امتیاز بر آن‌ها ساخته نشده، ENDPAC دیابت پیوسته به سرطان را از دیابت معمولی با سطح زیر منحنی 0.72 تا 0.75 جدا می‌کند؛ 0.5 حدس و 1.0 کامل است. گاهی 0.87 نقل می‌شود. از مطالعه کوچک اصلی سازنده امتیاز می‌آید، بر پایه 16 سرطان، و هرگز معیار صادقانه نیست.</p>
+<p><strong>سقف یک از هشت.</strong> بیشتر سرطان‌های پانکراس هرگز از دیابت تازه نمی‌گذرند. در شمارش ملی کامل چک در 2022، هر 2,547 سرطان تشخیص‌داده‌شده آن سال، تنها حدود یک از هشت در سه سال پیش از تشخیص دیابت تازه داشت. حدود 875 از هر 1,000 کاملاً بیرون این مسیرند و هیچ نسخه‌ای از امتیاز به آن‌ها نمی‌رسد.</p>
+<p><strong>بازه‌ها در مطالعه‌ها چه معنایی داشتند.</strong> امتیاز 3 یا بالاتر بازه بالا است. در مطالعه اصلی حدود 3.6 درصد آن بازه در سه سال سرطان پانکراس داشتند. در اعتبارسنجی بیرونی بزرگ بعدی حدود 2.0 درصد، در برابر 0.7 درصد کلی در دیابت تازه‌آغاز. بیشتر افراد بازه بالا سرطان ندارند. دقیقاً به همین دلیل امتیاز بالا یعنی گفت‌وگو درباره تصویربرداری، نه حکم.</p>
+<p><strong>یک خلأ صادقانه.</strong> امتیاز منتشرشده برای گلوکز یک سال پیش از آغاز که از پیش برابر یا بالاتر از 126 mg/dL، آستانه دیابت، است دسته‌ای نمی‌دهد، زیرا آن فرد با تصویر آغاز تازه سازگار نیست. این ماشین‌حساب از امتیازدهی آن مورد خودداری می‌کند و روشن می‌گوید. هرگز مقداری نمی‌سازد.</p>
+
+<h2>امتیاز چگونه ساخته می‌شود</h2>
+<table>
+<tr><th>بخش</th><th>مقدارها</th><th>امتیازها</th></tr>
+<tr><td>گلوکز یک سال پیش از آغاز</td><td>زیر 100 mg/dL</td><td>دسته 1</td></tr>
+<tr><td></td><td>100 تا 109 mg/dL</td><td>دسته 2</td></tr>
+<tr><td></td><td>110 تا 125 mg/dL</td><td>دسته 3</td></tr>
+<tr><td>گلوکز هنگام آغاز</td><td>126 تا 160 mg/dL</td><td>دسته 4</td></tr>
+<tr><td></td><td>بالای 160 mg/dL</td><td>دسته 5</td></tr>
+<tr><td>بخش گلوکز</td><td>دسته آغاز منهای دسته پیشین</td><td>به‌علاوه 1 تا به‌علاوه 4</td></tr>
+<tr><td>تغییر وزن در سال</td><td>کاهش 6 kg یا بیشتر</td><td>به‌علاوه 6</td></tr>
+<tr><td></td><td>کاهش 4 تا کمتر از 6 kg</td><td>به‌علاوه 4</td></tr>
+<tr><td></td><td>کاهش 2 تا کمتر از 4 kg</td><td>به‌علاوه 2</td></tr>
+<tr><td></td><td>میان کاهش 2 kg و افزایش 2 kg</td><td>0</td></tr>
+<tr><td></td><td>افزایش 2 تا کمتر از 4 kg</td><td>منهای 2</td></tr>
+<tr><td></td><td>افزایش 4 تا کمتر از 6 kg</td><td>منهای 4</td></tr>
+<tr><td></td><td>افزایش 6 kg یا بیشتر</td><td>منهای 6</td></tr>
+<tr><td>سن هنگام آغاز</td><td>59 یا جوان‌تر</td><td>منهای 1</td></tr>
+<tr><td></td><td>60 تا 69</td><td>0</td></tr>
+<tr><td></td><td>70 یا مسن‌تر</td><td>به‌علاوه 1</td></tr>
+</table>
+<p>واحدها، روشن. گلوکز ناشتا در mmol/L با تبدیل استاندارد تبدیل می‌شود: mg/dL برابر mmol/L ضربدر 18.016. HbA1c درصد با فرمول پیوست مطالعه اصلی به گلوکز میانگین برآوردی تبدیل می‌شود: mg/dL برابر 28.7 ضربدر درصد HbA1c منهای 46.7. HbA1c در mmol/mol نخست با تبدیل استاندارد به درصد تبدیل می‌شود: درصد برابر 0.09148 ضربدر mmol/mol به‌علاوه 2.152، سپس همان فرمول پیوست اعمال می‌شود. پوند با تبدیل استاندارد تبدیل می‌شود: کیلوگرم برابر پوند ضربدر 0.45359237. هر تبدیل به‌کاررفته با نتیجه نشان داده می‌شود.</p>
+
+<footer>
+<p>مقاله کامل، رایگان در سابقه باز: <a href="https://zenodo.org/records/25526377">zenodo.org/records/25526377</a>, DOI 10.5281/zenodo.25526377. تحلیل‌های پشت این صفحه با کمک گسترده هوش مصنوعی زیر هدایت انسان انجام شد، در مقاله روشن گفته شده، و هر نتیجه صفر کنار هر نتیجه مثبت آمده است. درمانی ادعا نمی‌شود و بهبود تأییدشده تشخیص زودهنگام ادعا نمی‌شود. وفاداری به بشریت. نتیجه‌ها و اقدام‌های نجات‌بخش تا حد ممکن رایگان.</p>
+</footer>
+
+<script>
+"use strict";
+// Verified ENDPAC definitions, Sharma and coauthors 2018, checked element
+// by element against the published supplement in the Pancreas Mission record.
+function glucoseCategoryPrior(g) {
+  if (!(g > 0)) { throw new Error("prior glucose must be positive"); }
+  if (g >= 126) { throw new Error("unscored"); }
+  if (g < 100) { return 1; }
+  if (g <= 109) { return 2; }
+  return 3;
+}
+function glucoseCategoryOnset(g) {
+  if (g < 126) { throw new Error("onset below threshold"); }
+  if (g <= 160) { return 4; }
+  return 5;
+}
+function weightChangeScore(dw) {
+  if (dw <= -6.0) { return 6; }
+  if (dw <= -4.0) { return 4; }
+  if (dw <= -2.0) { return 2; }
+  if (dw < 2.0) { return 0; }
+  if (dw < 4.0) { return -2; }
+  if (dw < 6.0) { return -4; }
+  return -6;
+}
+function ageScore(age) {
+  if (age < 0 || age > 120) { throw new Error("age not plausible"); }
+  if (age <= 59) { return -1; }
+  if (age <= 69) { return 0; }
+  return 1;
+}
+function endpac(age, weightChangeKg, priorMgDl, onsetMgDl) {
+  var a = glucoseCategoryOnset(onsetMgDl) - glucoseCategoryPrior(priorMgDl);
+  var b = weightChangeScore(weightChangeKg);
+  var c = ageScore(age);
+  var total = a + b + c;
+  var band = total >= 3 ? "high" : (total < 0 ? "low" : "intermediate");
+  return { score: total, band: band, a: a, b: b, c: c };
+}
+function toMgDl(value, mode) {
+  if (mode === "mgdl") { return { mgDl: value, note: value + " mg/dL همان‌گونه که وارد شد" }; }
+  if (mode === "mmoll") { var g = value * 18.016; return { mgDl: g, note: value + " mmol/L ضربدر 18.016 برابر " + g.toFixed(1) + " mg/dL, تبدیل استاندارد" }; }
+  if (mode === "hba1cPercent") { var e = 28.7 * value - 46.7; return { mgDl: e, note: "HbA1c " + value + " درصد، گلوکز میانگین برآوردی 28.7 ضربدر " + value + " منهای 46.7 برابر " + e.toFixed(1) + " mg/dL, فرمول پیوست اصلی" }; }
+  var pct = 0.09148 * value + 2.152;
+  var e2 = 28.7 * pct - 46.7;
+  return { mgDl: e2, note: "HbA1c " + value + " mmol/mol برابر " + pct.toFixed(2) + " درصد با تبدیل استاندارد، گلوکز میانگین برآوردی " + e2.toFixed(1) + " mg/dL با فرمول پیوست" };
+}
+
+var modeHints = {
+  mgdl: "گلوکز ناشتا را به mg/dL وارد کنید، واحدهای امتیاز اصلی.",
+  mmoll: "گلوکز ناشتا را به mmol/L وارد کنید. تبدیل استاندارد به mg/dL با نتیجه نشان داده می‌شود.",
+  hba1cPercent: "HbA1c را به درصد وارد کنید. با فرمول پیوست اصلی به گلوکز میانگین برآوردی تبدیل و با نتیجه نشان داده می‌شود.",
+  hba1cMmol: "HbA1c را به mmol/mol وارد کنید. تبدیل استاندارد به درصد و سپس فرمول پیوست با نتیجه نشان داده می‌شود."
+};
+function refreshLabels() {
+  var mode = document.getElementById("mode").value;
+  document.getElementById("modeHint").textContent = modeHints[mode];
+  var unit = document.getElementById("weightUnit").value === "kg" ? "کیلوگرم" : "پوند";
+  document.getElementById("weightPriorLabel").textContent = "وزن حدود یک سال پیش از آغاز دیابت، به " + unit;
+  document.getElementById("weightOnsetLabel").textContent = "وزن هنگام نخستین یافتن دیابت، به " + unit;
+}
+document.getElementById("mode").addEventListener("change", refreshLabels);
+document.getElementById("weightUnit").addEventListener("change", refreshLabels);
+refreshLabels();
+
+function show(html) {
+  var box = document.getElementById("result");
+  box.innerHTML = html;
+  box.style.display = "block";
+  box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+document.getElementById("calc").addEventListener("click", function () {
+  var age = parseFloat(document.getElementById("age").value);
+  var mode = document.getElementById("mode").value;
+  var priorRaw = parseFloat(document.getElementById("prior").value);
+  var onsetRaw = parseFloat(document.getElementById("onset").value);
+  var wUnit = document.getElementById("weightUnit").value;
+  var wPriorRaw = parseFloat(document.getElementById("weightPrior").value);
+  var wOnsetRaw = parseFloat(document.getElementById("weightOnset").value);
+  if ([age, priorRaw, onsetRaw, wPriorRaw, wOnsetRaw].some(function (v) { return !isFinite(v); })) {
+    show("<p><strong>برخی عددها نیستند.</strong> سن، هر دو مقدار گلوکز و هر دو وزن را کامل کنید، سپس دوباره محاسبه کنید.</p>");
+    return;
+  }
+  var prior = toMgDl(priorRaw, mode);
+  var onset = toMgDl(onsetRaw, mode);
+  var factor = wUnit === "kg" ? 1 : 0.45359237;
+  var weightChangeKg = (wOnsetRaw - wPriorRaw) * factor;
+  var weightNote = wUnit === "kg"
+    ? "تغییر وزن " + weightChangeKg.toFixed(1) + " kg همان‌گونه که وارد شد."
+    : "تغییر وزن " + (wOnsetRaw - wPriorRaw).toFixed(1) + " پوند ضربدر 0.45359237 برابر " + weightChangeKg.toFixed(1) + " kg، تبدیل استاندارد.";
+  var conversions = "<p class=\"hint\">تبدیل‌های به‌کاررفته. گلوکز پیشین: " + prior.note + ". گلوکز آغاز: " + onset.note + ". " + weightNote + "</p>";
+
+  if (prior.mgDl >= 126) {
+    show("<p><strong>این ماشین‌حساب از امتیازدهی این مورد خودداری می‌کند.</strong></p>" +
+      "<p>گلوکز یک سال پیش از آغاز از پیش برابر یا بالاتر از 126 mg/dL، آستانه دیابت، است. ENDPAC منتشرشده برای آن مورد دسته‌ای نمی‌دهد زیرا فرد با تصویر آغاز تازه سازگار نیست. ساختن مقدار ناصادقانه است، پس امتیازی نشان داده نمی‌شود. با پزشک درباره معنای عددها در زمینه کامل صحبت کنید.</p>" + conversions);
+    return;
+  }
+  if (onset.mgDl < 126) {
+    show("<p><strong>امتیازی نشان داده نمی‌شود.</strong></p>" +
+      "<p>مقدار آغاز زیر 126 mg/dL است، آستانه دیابتی که آغاز تازه را در ENDPAC تعریف می‌کند. مقدارها و واحدها را بررسی کنید یا با پزشک در زمینه کامل صحبت کنید.</p>" + conversions);
+    return;
+  }
+  var r;
+  try {
+    r = endpac(age, weightChangeKg, prior.mgDl, onset.mgDl);
+  } catch (err) {
+    show("<p><strong>امتیازی نشان داده نمی‌شود.</strong> یک مقدار بیرون دامنه‌ای است که امتیاز می‌تواند بخواند. عددها و واحدها را بررسی و دوباره تلاش کنید.</p>" + conversions);
+    return;
+  }
+  var bandText, advice;
+  if (r.band === "high") {
+    bandText = "بازه بالا، امتیاز 3 یا بالاتر.";
+    advice = "با پزشک درباره تصویربرداری پانکراس صحبت کنید. در مطالعه‌ها حدود 2.0 تا 3.6 درصد این بازه در سه سال سرطان پانکراس داشتند؛ بیشترشان سرطان ندارند و این امتیاز به‌تنهایی نمی‌تواند بگوید چه کسی دارد.";
+  } else if (r.band === "intermediate") {
+    bandText = "بازه میانی، امتیاز 0 تا 2.";
+    advice = "این بازه در مطالعه‌ها خطر کمتری داشت و سرطان را رد نمی‌کند. مراقبت معمول دیابت ادامه می‌یابد و هر نشانه نگران‌کننده، بی‌توجه به امتیاز، پزشک می‌خواهد.";
+  } else {
+    bandText = "بازه پایین، امتیاز زیر 0.";
+    advice = "این بازه در مطالعه‌ها کمترین خطر را داشت و سرطان را رد نمی‌کند. حدود 875 از هر 1,000 سرطان پانکراس کاملاً بیرون مسیر دیابت تازه‌اند. هر نشانه نگران‌کننده، بی‌توجه به امتیاز، پزشک می‌خواهد.";
+  }
+  var ageNote = age < 50 ? "<p>یادداشت: ENDPAC برای افراد 50 ساله و بالاتر هنگام آغاز دیابت ساخته شد، پس این امتیاز بیرون گروه اندازه‌گیری‌شده است.</p>" : "";
+  show("<div class=\"score\">" + r.score + "</div>" +
+    "<p><strong>" + bandText + "</strong> " + advice + "</p>" +
+    "<p>بخش‌ها: تغییر گلوکز " + r.a + " امتیاز، تغییر وزن " + r.b + " امتیاز، سن " + r.c + " امتیاز.</p>" +
+    ageNote + conversions +
+    "<p class=\"hint\">این تشخیص نیست. دقت اعتبارسنجی بیرونی 0.72 تا 0.75، هرگز 0.87 درونی. مقاله کامل: zenodo.org/records/25526377, DOI 10.5281/zenodo.25526377.</p>");
+});
+</script>
+</body>
+</html>

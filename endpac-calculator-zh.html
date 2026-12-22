@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>免费 ENDPAC 计算器，BAAL STUDIOS 胰腺使命</title>
+<meta name="description" content="免费 ENDPAC 评分计算器。无付费墙、无注册、无追踪。加载后可离线使用。">
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 20px; line-height: 1.55; margin: 0; padding: 1rem; max-width: 44rem; margin-left: auto; margin-right: auto; }
+  h1 { font-size: 1.9rem; line-height: 1.25; }
+  h2 { font-size: 1.35rem; margin-top: 2rem; }
+  label { display: block; font-weight: 600; margin-top: 1.2rem; }
+  .hint { font-weight: 400; font-size: 0.95rem; opacity: 0.85; }
+  input, select { font-size: 1.25rem; padding: 0.6rem; width: 100%; margin-top: 0.3rem; border: 2px solid currentColor; border-radius: 0.4rem; background: transparent; color: inherit; }
+  button { font-size: 1.35rem; font-weight: 700; padding: 0.9rem 1.4rem; margin-top: 1.6rem; width: 100%; border-radius: 0.5rem; border: 3px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+  .result { border: 3px solid currentColor; border-radius: 0.6rem; padding: 1rem 1.2rem; margin-top: 1.6rem; display: none; }
+  .result .score { font-size: 2.6rem; font-weight: 800; line-height: 1.1; }
+  .warn { border-left: 6px solid currentColor; padding: 0.4rem 0 0.4rem 1rem; margin: 1.2rem 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1rem; }
+  th, td { border: 1px solid currentColor; padding: 0.45rem 0.6rem; text-align: left; }
+  footer { margin-top: 2.5rem; font-size: 0.95rem; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<h1>免费 ENDPAC 计算器</h1>
+<p><strong>BAAL STUDIOS（胰腺使命）。</strong> 面向全人类的自由知识。无付费墙、无注册、无追踪；您输入的内容不会离开设备。加载后本页可离线使用。CC BY 4.0 许可：可复制、翻译、发展，并保持免费。</p>
+
+<p>ENDPAC 是 Sharma 及其合著者于 2018 年发表的评分。它读取一个早期警告信号：在一些人中，胰腺癌会在癌症被发现前一至三年引发新发糖尿病。评分使用病历中已有的三项信息：糖尿病开始时的年龄、发病前后一年体重变化、血糖上升多少。血糖上升同时体重下降是令人担忧的模式。</p>
+
+<div class="warn">
+<p><strong>这不是诊断。</strong> 高分意味着应与医生讨论胰腺影像检查。低分不能排除癌症。本页任何内容都不是针对个人的医疗建议，也不声称治愈。</p>
+</div>
+
+<h2>您的数字</h2>
+
+<label for="age">糖尿病开始时的年龄（岁）
+<span class="hint">ENDPAC 为 50 岁及以上新发糖尿病者建立。</span></label>
+<input id="age" type="number" inputmode="decimal" min="0" max="120" step="1" placeholder="例如 72">
+
+<label for="mode">血糖如何测量？</label>
+<select id="mode">
+  <option value="mgdl">空腹血糖，mg/dL</option>
+  <option value="mmoll">空腹血糖，mmol/L</option>
+  <option value="hba1cPercent">HbA1c，百分比</option>
+  <option value="hba1cMmol">HbA1c，mmol/mol</option>
+</select>
+<p class="hint" id="modeHint"></p>
+
+<label for="prior" id="priorLabel">糖尿病开始前约一年的血糖</label>
+<input id="prior" type="number" inputmode="decimal" step="any" placeholder="例如 95">
+
+<label for="onset" id="onsetLabel">首次发现糖尿病时的血糖</label>
+<input id="onset" type="number" inputmode="decimal" step="any" placeholder="例如 180">
+
+<label for="weightUnit">体重单位</label>
+<select id="weightUnit">
+  <option value="kg">千克</option>
+  <option value="lb">磅</option>
+</select>
+
+<label for="weightPrior" id="weightPriorLabel">糖尿病开始前约一年的体重（千克）</label>
+<input id="weightPrior" type="number" inputmode="decimal" step="any" placeholder="例如 84">
+
+<label for="weightOnset" id="weightOnsetLabel">首次发现糖尿病时的体重（千克）</label>
+<input id="weightOnset" type="number" inputmode="decimal" step="any" placeholder="例如 77">
+
+<button type="button" id="calc">计算评分</button>
+
+<div class="result" id="result" role="status" aria-live="polite"></div>
+
+<h2>在信任任何评分前请阅读</h2>
+<p><strong>诚实的准确度。</strong> 在未用于建立评分的外部人群中，ENDPAC 区分癌症相关糖尿病与普通糖尿病的曲线下面积为 0.72 至 0.75；0.5 相当于猜测，1.0 为完美。有时引用 0.87，它来自建立评分的原始小型研究，仅基于 16 例癌症，永远不是诚实标准。</p>
+<p><strong>八分之一上限。</strong> 大多数胰腺癌根本不经过新发糖尿病。捷克 2022 年完整全国统计涵盖当年诊断的全部 2,547 例胰腺癌，其中仅约八分之一在诊断前三年有新发糖尿病。每 1,000 例约 875 例完全在这条路径之外，任何版本评分都无法触及。</p>
+<p><strong>研究中各分段的含义。</strong> 3 分或更高为高分段。原始研究中该段约 3.6% 在三年内患胰腺癌。后来大型外部验证约为 2.0%，而新发糖尿病总体为 0.7%。高分段大多数人没有癌症。因此高分意味着讨论影像检查，而不是定论。</p>
+<p><strong>一个诚实的空白。</strong> 已发表评分没有为发病前一年血糖已达到或超过 126 mg/dL（糖尿病阈值）设置类别，因为此人不符建立评分所依据的新发图景。本计算器拒绝为该情形评分并明确说明，绝不虚构数值。</p>
+
+<h2>评分如何构成</h2>
+<table>
+<tr><th>部分</th><th>数值</th><th>分数</th></tr>
+<tr><td>发病前一年血糖</td><td>低于 100 mg/dL</td><td>类别 1</td></tr>
+<tr><td></td><td>100 至 109 mg/dL</td><td>类别 2</td></tr>
+<tr><td></td><td>110 至 125 mg/dL</td><td>类别 3</td></tr>
+<tr><td>发病时血糖</td><td>126 至 160 mg/dL</td><td>类别 4</td></tr>
+<tr><td></td><td>高于 160 mg/dL</td><td>类别 5</td></tr>
+<tr><td>血糖部分</td><td>发病类别减既往类别</td><td>加 1 至加 4</td></tr>
+<tr><td>一年体重变化</td><td>减轻 6 kg 或更多</td><td>加 6</td></tr>
+<tr><td></td><td>减轻 4 至不足 6 kg</td><td>加 4</td></tr>
+<tr><td></td><td>减轻 2 至不足 4 kg</td><td>加 2</td></tr>
+<tr><td></td><td>介于减轻 2 kg 与增加 2 kg 之间</td><td>0</td></tr>
+<tr><td></td><td>增加 2 至不足 4 kg</td><td>减 2</td></tr>
+<tr><td></td><td>增加 4 至不足 6 kg</td><td>减 4</td></tr>
+<tr><td></td><td>增加 6 kg 或更多</td><td>减 6</td></tr>
+<tr><td>发病年龄</td><td>59 岁或更年轻</td><td>减 1</td></tr>
+<tr><td></td><td>60 至 69 岁</td><td>0</td></tr>
+<tr><td></td><td>70 岁或更年长</td><td>加 1</td></tr>
+</table>
+<p>单位处理，明确说明。mmol/L 空腹血糖用标准换算：mg/dL 等于 mmol/L 乘 18.016。HbA1c 百分比用原始研究补充材料公式换算估计平均血糖：mg/dL 等于 28.7 乘 HbA1c 百分比减 46.7。HbA1c mmol/mol 先用标准换算为百分比：百分比等于 0.09148 乘 mmol/mol 加 2.152，再用同一补充公式。磅用标准换算：千克等于磅乘 0.45359237。所用每次换算都随结果显示。</p>
+
+<footer>
+<p>完整论文，开放记录免费： <a href="https://zenodo.org/records/25526377">zenodo.org/records/25526377</a>, DOI 10.5281/zenodo.25526377. 本页背后的分析在人类指导下借助大量 AI 完成，论文中明确说明；每个阴性结果都与每个阳性结果并列。不声称治愈，也不声称经验证的早期检测改进。忠于全人类。结果与救命措施尽可能免费。</p>
+</footer>
+
+<script>
+"use strict";
+// Verified ENDPAC definitions, Sharma and coauthors 2018, checked element
+// by element against the published supplement in the Pancreas Mission record.
+function glucoseCategoryPrior(g) {
+  if (!(g > 0)) { throw new Error("prior glucose must be positive"); }
+  if (g >= 126) { throw new Error("unscored"); }
+  if (g < 100) { return 1; }
+  if (g <= 109) { return 2; }
+  return 3;
+}
+function glucoseCategoryOnset(g) {
+  if (g < 126) { throw new Error("onset below threshold"); }
+  if (g <= 160) { return 4; }
+  return 5;
+}
+function weightChangeScore(dw) {
+  if (dw <= -6.0) { return 6; }
+  if (dw <= -4.0) { return 4; }
+  if (dw <= -2.0) { return 2; }
+  if (dw < 2.0) { return 0; }
+  if (dw < 4.0) { return -2; }
+  if (dw < 6.0) { return -4; }
+  return -6;
+}
+function ageScore(age) {
+  if (age < 0 || age > 120) { throw new Error("age not plausible"); }
+  if (age <= 59) { return -1; }
+  if (age <= 69) { return 0; }
+  return 1;
+}
+function endpac(age, weightChangeKg, priorMgDl, onsetMgDl) {
+  var a = glucoseCategoryOnset(onsetMgDl) - glucoseCategoryPrior(priorMgDl);
+  var b = weightChangeScore(weightChangeKg);
+  var c = ageScore(age);
+  var total = a + b + c;
+  var band = total >= 3 ? "high" : (total < 0 ? "low" : "intermediate");
+  return { score: total, band: band, a: a, b: b, c: c };
+}
+function toMgDl(value, mode) {
+  if (mode === "mgdl") { return { mgDl: value, note: value + " mg/dL 按输入值" }; }
+  if (mode === "mmoll") { var g = value * 18.016; return { mgDl: g, note: value + " mmol/L 乘 18.016 等于 " + g.toFixed(1) + " mg/dL, 标准换算" }; }
+  if (mode === "hba1cPercent") { var e = 28.7 * value - 46.7; return { mgDl: e, note: "HbA1c " + value + " 百分比，估计平均血糖 28.7 乘 " + value + " 减 46.7 等于 " + e.toFixed(1) + " mg/dL, 原始补充材料公式" }; }
+  var pct = 0.09148 * value + 2.152;
+  var e2 = 28.7 * pct - 46.7;
+  return { mgDl: e2, note: "HbA1c " + value + " mmol/mol 等于 " + pct.toFixed(2) + " 百分比（标准换算），估计平均血糖 " + e2.toFixed(1) + " mg/dL 按补充材料公式" };
+}
+
+var modeHints = {
+  mgdl: "以 mg/dL 输入空腹血糖，即原始评分单位。",
+  mmoll: "以 mmol/L 输入空腹血糖。换算为 mg/dL 的标准换算将随结果显示。",
+  hba1cPercent: "以百分比输入 HbA1c。将用原始补充材料公式换算估计平均血糖，并随结果显示。",
+  hba1cMmol: "以 mmol/mol 输入 HbA1c。标准换算为百分比再用补充公式，将随结果显示。"
+};
+function refreshLabels() {
+  var mode = document.getElementById("mode").value;
+  document.getElementById("modeHint").textContent = modeHints[mode];
+  var unit = document.getElementById("weightUnit").value === "kg" ? "千克" : "磅";
+  document.getElementById("weightPriorLabel").textContent = "糖尿病开始前约一年的体重，单位 " + unit;
+  document.getElementById("weightOnsetLabel").textContent = "首次发现糖尿病时的体重，单位 " + unit;
+}
+document.getElementById("mode").addEventListener("change", refreshLabels);
+document.getElementById("weightUnit").addEventListener("change", refreshLabels);
+refreshLabels();
+
+function show(html) {
+  var box = document.getElementById("result");
+  box.innerHTML = html;
+  box.style.display = "block";
+  box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+document.getElementById("calc").addEventListener("click", function () {
+  var age = parseFloat(document.getElementById("age").value);
+  var mode = document.getElementById("mode").value;
+  var priorRaw = parseFloat(document.getElementById("prior").value);
+  var onsetRaw = parseFloat(document.getElementById("onset").value);
+  var wUnit = document.getElementById("weightUnit").value;
+  var wPriorRaw = parseFloat(document.getElementById("weightPrior").value);
+  var wOnsetRaw = parseFloat(document.getElementById("weightOnset").value);
+  if ([age, priorRaw, onsetRaw, wPriorRaw, wOnsetRaw].some(function (v) { return !isFinite(v); })) {
+    show("<p><strong>缺少一些数字。</strong> 填写年龄、两个血糖值和两个体重，然后重新计算。</p>");
+    return;
+  }
+  var prior = toMgDl(priorRaw, mode);
+  var onset = toMgDl(onsetRaw, mode);
+  var factor = wUnit === "kg" ? 1 : 0.45359237;
+  var weightChangeKg = (wOnsetRaw - wPriorRaw) * factor;
+  var weightNote = wUnit === "kg"
+    ? "体重变化 " + weightChangeKg.toFixed(1) + " kg，按输入值。"
+    : "体重变化 " + (wOnsetRaw - wPriorRaw).toFixed(1) + " 磅乘 0.45359237 等于 " + weightChangeKg.toFixed(1) + " kg，标准换算。";
+  var conversions = "<p class=\"hint\">所用换算。既往血糖：" + prior.note + "。发病血糖：" + onset.note + ". " + weightNote + "</p>";
+
+  if (prior.mgDl >= 126) {
+    show("<p><strong>本计算器拒绝为此情形评分。</strong></p>" +
+      "<p>发病前一年血糖已达到或超过 126 mg/dL，即糖尿病阈值。已发表 ENDPAC 对该情形没有类别，因为此人不符新发图景。虚构数值不诚实，因此不显示评分。请与医生讨论完整背景下数字的意义。</p>" + conversions);
+    return;
+  }
+  if (onset.mgDl < 126) {
+    show("<p><strong>不显示评分。</strong></p>" +
+      "<p>发病值低于 126 mg/dL，即 ENDPAC 定义新发的糖尿病阈值。检查数值和单位，或与医生讨论完整背景。</p>" + conversions);
+    return;
+  }
+  var r;
+  try {
+    r = endpac(age, weightChangeKg, prior.mgDl, onset.mgDl);
+  } catch (err) {
+    show("<p><strong>不显示评分。</strong> 某个数值超出评分可读取范围。检查数字和单位后重试。</p>" + conversions);
+    return;
+  }
+  var bandText, advice;
+  if (r.band === "high") {
+    bandText = "高分段，3 分或更高。";
+    advice = "与医生讨论胰腺影像检查。研究中该段约 2.0% 至 3.6% 在三年内患胰腺癌；大多数人没有癌症，仅凭评分不能判断谁有。";
+  } else if (r.band === "intermediate") {
+    bandText = "中分段，0 至 2 分。";
+    advice = "研究中该段风险较低，但不能排除癌症。继续常规糖尿病护理；任何令人担忧的症状无论评分如何都应看医生。";
+  } else {
+    bandText = "低分段，低于 0 分。";
+    advice = "研究中该段风险最低，但不能排除癌症。每 1,000 例胰腺癌约 875 例完全在新发糖尿病路径之外。任何令人担忧的症状无论评分如何都应看医生。";
+  }
+  var ageNote = age < 50 ? "<p>注：ENDPAC 为糖尿病发病时 50 岁及以上者建立，因此此评分在测量人群之外。</p>" : "";
+  show("<div class=\"score\">" + r.score + "</div>" +
+    "<p><strong>" + bandText + "</strong> " + advice + "</p>" +
+    "<p>组成部分：血糖变化 " + r.a + " 分，体重变化 " + r.b + " 分，年龄 " + r.c + " 分。</p>" +
+    ageNote + conversions +
+    "<p class=\"hint\">这不是诊断。外部验证准确度 0.72 至 0.75，绝非内部 0.87。完整论文： zenodo.org/records/25526377, DOI 10.5281/zenodo.25526377.</p>");
+});
+</script>
+</body>
+</html>
